@@ -1,7 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import filkomLogo from "@/assets/filkom-logo.png";
+import {
+  getServerRoleSnapshot,
+  readStoredRole,
+  subscribeRole,
+  type WorkspaceRole,
+} from "@/shared/lib/role-storage";
+import { AccountSwitcher } from "./AccountSwitcher";
+
+export type { WorkspaceRole };
 
 export type NavKey =
   | "apps"
@@ -9,7 +20,13 @@ export type NavKey =
   | "analytics"
   | "reviews"
   | "evaluation"
-  | "recommendations";
+  | "recommendations"
+  | "cs-queue"
+  | "admin-dataset"
+  | "admin-upload"
+  | "admin-preprocess"
+  | "admin-labeling"
+  | "admin-audit";
 
 type NavItemConfig = {
   key: NavKey;
@@ -17,18 +34,44 @@ type NavItemConfig = {
   href: string;
 };
 
-const NAV_ITEMS: NavItemConfig[] = [
-  { key: "apps", label: "Semua aplikasi", href: "/apps" },
-  { key: "ai-mode", label: "AI mode", href: "/ai-mode" },
-  { key: "analytics", label: "Analisis aplikasi", href: "/analisis" },
-  { key: "reviews", label: "Review explorer", href: "/reviews" },
-  { key: "evaluation", label: "Evaluasi data", href: "/evaluasi" },
-  { key: "recommendations", label: "Rekomendasi", href: "/rekomendasi" },
-];
+const ROLE_NAV_ITEMS: Record<WorkspaceRole, NavItemConfig[]> = {
+  analyst: [
+    { key: "apps", label: "Semua aplikasi", href: "/apps" },
+    { key: "ai-mode", label: "AI mode", href: "/ai-mode" },
+    { key: "analytics", label: "Analisis aplikasi", href: "/analisis" },
+    { key: "reviews", label: "Review explorer", href: "/reviews" },
+    { key: "evaluation", label: "Evaluasi data", href: "/evaluasi" },
+    { key: "recommendations", label: "Rekomendasi", href: "/rekomendasi" },
+  ],
+  cs: [
+    { key: "apps", label: "Semua aplikasi", href: "/apps" },
+    { key: "ai-mode", label: "AI mode", href: "/ai-mode" },
+    { key: "analytics", label: "Analisis aplikasi", href: "/analisis" },
+    { key: "reviews", label: "Review explorer", href: "/reviews" },
+    { key: "evaluation", label: "Evaluasi data", href: "/evaluasi" },
+    { key: "cs-queue", label: "Antrean layanan", href: "/antrean-layanan" },
+  ],
+  admin: [
+    { key: "apps", label: "Aplikasi", href: "/apps" },
+    { key: "admin-dataset", label: "Dataset", href: "/admin/dataset" },
+    { key: "admin-upload", label: "Impor CSV", href: "/admin/impor" },
+    { key: "admin-preprocess", label: "Preprocessing", href: "/admin/preprocessing" },
+    { key: "admin-labeling", label: "Pelabelan", href: "/admin/pelabelan" },
+    { key: "evaluation", label: "Evaluasi", href: "/evaluasi" },
+    { key: "admin-audit", label: "Log aktivitas", href: "/admin/log" },
+  ],
+};
+
+const DEFAULT_ROLE_LABEL: Record<WorkspaceRole, string> = {
+  analyst: "Analyst / PM",
+  cs: "Customer Service",
+  admin: "Admin Data",
+};
 
 type WorkspaceShellProps = {
   breadcrumb: string;
   activeNav?: NavKey;
+  role?: WorkspaceRole;
   userLabel?: string;
   children: ReactNode;
 };
@@ -36,9 +79,20 @@ type WorkspaceShellProps = {
 export function WorkspaceShell({
   breadcrumb,
   activeNav = "apps",
-  userLabel = "Pengguna",
+  role,
+  userLabel,
   children,
 }: WorkspaceShellProps) {
+  const storedRole = useSyncExternalStore(
+    subscribeRole,
+    readStoredRole,
+    getServerRoleSnapshot,
+  );
+
+  const activeRole = role ?? storedRole;
+  const navItems = ROLE_NAV_ITEMS[activeRole];
+  const displayUserLabel = userLabel ?? DEFAULT_ROLE_LABEL[activeRole];
+
   return (
     <div className="flex min-h-screen w-full bg-canvas">
       <aside className="hidden w-[240px] shrink-0 flex-col gap-3 bg-surface p-5 lg:flex">
@@ -62,7 +116,7 @@ export function WorkspaceShell({
         </Link>
 
         <nav aria-label="Main navigation" className="mt-2 flex w-[184px] flex-col gap-3">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = item.key === activeNav;
             return (
               <Link
@@ -98,12 +152,10 @@ export function WorkspaceShell({
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
             {breadcrumb}
           </p>
-          <Link
-            href="/"
-            className="rounded-lg border border-border bg-surface px-3 py-2 text-[12px] font-semibold leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary"
-          >
-            {userLabel}
-          </Link>
+          <AccountSwitcher
+            activeRole={activeRole}
+            displayLabel={displayUserLabel}
+          />
         </header>
 
         <main className="flex flex-1 flex-col gap-6 p-6 md:p-8">{children}</main>

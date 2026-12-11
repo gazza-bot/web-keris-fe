@@ -13,13 +13,13 @@ export const ROLE_OPTIONS: RoleOption[] = [
     title: "Customer Service",
     description: "Prioritaskan feedback pelayanan\ndan simpan tinjauan internal.",
     ctaLabel: "Masuk sebagai CS",
-    href: "#",
+    href: "/antrean-layanan",
   },
   {
     id: "admin-data",
     title: "Admin Data",
     description: "Impor CSV, preprocessing,\npelabelan, dan evaluasi model.",
     ctaLabel: "Masuk sebagai Admin Data",
-    href: "#",
+    href: "/admin/dataset",
   },
 ];

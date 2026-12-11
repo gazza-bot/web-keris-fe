@@ -1,6 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { buttonClasses } from "@/shared/components/ui/Button";
+import { writeStoredRole, type WorkspaceRole } from "@/shared/lib/role-storage";
 import type { RoleOption } from "../types";
+
+const ROLE_ID_TO_WORKSPACE_ROLE: Record<RoleOption["id"], WorkspaceRole> = {
+  "analyst-pm": "analyst",
+  "customer-service": "cs",
+  "admin-data": "admin",
+};
 
 type RoleCardProps = {
   role: RoleOption;
@@ -18,7 +27,11 @@ export function RoleCard({ role }: RoleCardProps) {
         </p>
       </div>
       <div>
-        <Link href={role.href} className={buttonClasses()}>
+        <Link
+          href={role.href}
+          onClick={() => writeStoredRole(ROLE_ID_TO_WORKSPACE_ROLE[role.id])}
+          className={buttonClasses()}
+        >
           {role.ctaLabel}
         </Link>
       </div>
