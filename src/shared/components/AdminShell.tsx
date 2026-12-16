@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 import filkomLogo from "@/assets/filkom-logo.png";
+import { useLogoutMutation } from "@/features/auth/hooks";
 import {
-  clearAdminSession,
   getServerAdminSnapshot,
   readAdminSession,
   subscribeAdminSession,
 } from "@/shared/lib/admin-auth";
 import { AdminAuthGuard } from "./AdminAuthGuard";
+import { DatasetStatusCard } from "./DatasetStatusCard";
 
 export type AdminNavKey =
   "admin-dashboard" | "admin-apps" | "admin-imports" | "admin-audit";
@@ -35,14 +36,15 @@ export function AdminShell({
   children,
 }: AdminShellProps) {
   const router = useRouter();
+  const logoutMutation = useLogoutMutation();
   const session = useSyncExternalStore(
     subscribeAdminSession,
     readAdminSession,
     getServerAdminSnapshot,
   );
 
-  function handleLogout() {
-    clearAdminSession();
+  async function handleLogout() {
+    await logoutMutation.mutateAsync().catch(() => undefined);
     router.push("/login");
   }
 
@@ -94,14 +96,7 @@ export function AdminShell({
 
           <div className="flex-1" />
 
-          <div className="flex w-[196px] flex-col gap-2 rounded-[12px] border border-border bg-brand-soft p-4">
-            <span className="text-[12px] font-semibold leading-[1.45] text-text-primary">
-              Status dataset
-            </span>
-            <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {"Impor terakhir\n1 Des 2026, 09.30 WIB"}
-            </p>
-          </div>
+          <DatasetStatusCard className="w-[196px] gap-2 p-4" />
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">

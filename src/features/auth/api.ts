@@ -35,7 +35,11 @@ export async function refreshAuthToken(): Promise<string | null> {
   return refreshAccessToken();
 }
 
-export function logoutAdmin(): void {
-  clearAccessToken();
-  clearAdminSession();
+export async function logoutAdmin(): Promise<void> {
+  try {
+    await apiClient.post("/auth/logout");
+  } finally {
+    clearAccessToken();
+    clearAdminSession();
+  }
 }

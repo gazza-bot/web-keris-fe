@@ -11,6 +11,7 @@ import {
   type WorkspaceRole,
 } from "@/shared/lib/role-storage";
 import { AccountSwitcher } from "./AccountSwitcher";
+import { DatasetStatusCard } from "./DatasetStatusCard";
 
 export type { WorkspaceRole };
 
@@ -137,14 +138,7 @@ export function WorkspaceShell({
 
         <div className="flex-1" />
 
-        <div className="flex w-[184px] flex-col gap-3 rounded-[12px] border border-border bg-brand-soft p-5">
-          <span className="text-[12px] font-semibold leading-[1.45] text-text-primary">
-            Status dataset
-          </span>
-          <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-            {"Impor terakhir\n1 Des 2026, 09.30 WIB"}
-          </p>
-        </div>
+        <DatasetStatusCard className="w-[184px] gap-3 p-5" />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
