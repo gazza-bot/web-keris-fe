@@ -15,7 +15,10 @@ async function AnalisisContent({ searchParams }: AnalisisPageProps) {
 
 export default function AnalisisPage({ searchParams }: AnalisisPageProps) {
   return (
-    <WorkspaceShell breadcrumb="Workspace  /  Analisis aplikasi" activeNav="analytics">
+    <WorkspaceShell
+      breadcrumb="Workspace  /  Analisis aplikasi"
+      activeNav="analytics"
+    >
       <Suspense fallback={null}>
         <AnalisisContent searchParams={searchParams} />
       </Suspense>

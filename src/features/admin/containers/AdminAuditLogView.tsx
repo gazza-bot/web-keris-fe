@@ -16,8 +16,8 @@ export function AdminAuditLogView() {
         title="Jejak perubahan dataset"
         description="Telusuri siapa mengubah data, konfigurasi, dan label."
         action={
-          <Link href="/admin/dataset" className={buttonClasses("primary")}>
-            Kembali ke dataset
+          <Link href="/admin/apps" className={buttonClasses("primary")}>
+            Kembali ke aplikasi
           </Link>
         }
       />
@@ -51,7 +51,10 @@ export function AdminAuditLogView() {
               </thead>
               <tbody className="divide-y divide-border text-[14px] text-text-primary">
                 {AUDIT_LOG_ROWS.map((row) => (
-                  <tr key={`${row.timeWib}-${row.activity}`} className="hover:bg-canvas/60">
+                  <tr
+                    key={`${row.timeWib}-${row.activity}`}
+                    className="hover:bg-canvas/60"
+                  >
                     <td className="px-4 py-3">{row.timeWib}</td>
                     <td className="px-4 py-3">{row.activity}</td>
                     <td className="px-4 py-3">{row.actor}</td>
@@ -89,7 +92,8 @@ export function AdminAuditLogView() {
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Teks asli, alasan pembuangan, label awal, dan koreksi disimpan untuk penelusuran.
+          Teks asli, alasan pembuangan, label awal, dan koreksi disimpan untuk
+          penelusuran.
         </p>
       </div>
     </>

@@ -2,7 +2,10 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type ButtonVariant = "primary" | "outline";
 
-export function buttonClasses(variant: ButtonVariant = "primary", className = "") {
+export function buttonClasses(
+  variant: ButtonVariant = "primary",
+  className = "",
+) {
   const variantStyles =
     variant === "outline"
       ? "border border-border bg-surface text-text-primary hover:bg-canvas"
@@ -24,7 +27,11 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button type={type} className={buttonClasses(variant, className)} {...props}>
+    <button
+      type={type}
+      className={buttonClasses(variant, className)}
+      {...props}
+    >
       {children}
     </button>
   );

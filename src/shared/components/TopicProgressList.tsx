@@ -49,7 +49,9 @@ export function TopicProgressList({
             <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-canvas">
               <div
                 className={`h-full rounded-[3px] ${BAR_COLORS[item.tone ?? "brand"]}`}
-                style={{ width: `${Math.min(100, Math.max(0, item.percent))}%` }}
+                style={{
+                  width: `${Math.min(100, Math.max(0, item.percent))}%`,
+                }}
               />
             </div>
           </div>

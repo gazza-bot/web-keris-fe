@@ -56,14 +56,16 @@ export const NEGATIVE_REVIEWS: ReviewItem[] = [
     topic: "Transfer gagal",
     rating: "2/5",
     date: "16 November 2026",
-    functionalQuote: "“Error saat transaksi transfer” membahas fungsi transaksi.",
+    functionalQuote:
+      "“Error saat transaksi transfer” membahas fungsi transaksi.",
     reviewStatusNote: "Label otomatis · model v1.2\nKeyakinan tinggi.",
   },
   {
     id: "RV-01198",
     app: "NusaPay",
     summary: "RV-01198 · Laporan transfer belum ditangani.",
-    fullText: "“Laporan transfer bermasalah sejak kemarin belum ditangani tim CS.”",
+    fullText:
+      "“Laporan transfer bermasalah sejak kemarin belum ditangani tim CS.”",
     sentiment: "Negatif",
     classification: "Service",
     topic: "Transfer gagal",

@@ -1,4 +1,5 @@
-export type MetricTone = "brand" | "neutral" | "success" | "danger" | "warning" | "purple";
+export type MetricTone =
+  "brand" | "neutral" | "success" | "danger" | "warning" | "purple";
 
 const TONE_STYLES: Record<MetricTone, { card: string; value: string }> = {
   brand: {

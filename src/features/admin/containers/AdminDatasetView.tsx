@@ -82,7 +82,8 @@ export function AdminDatasetView() {
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Impor baru dibuat sebagai versi draf. Dataset analisis aktif diperbarui setelah hasil ditinjau dan dipublikasikan.
+          Impor baru dibuat sebagai versi draf. Dataset analisis aktif
+          diperbarui setelah hasil ditinjau dan dipublikasikan.
         </p>
       </div>
     </>

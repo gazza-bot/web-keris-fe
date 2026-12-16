@@ -52,13 +52,10 @@ const ROLE_NAV_ITEMS: Record<WorkspaceRole, NavItemConfig[]> = {
     { key: "cs-queue", label: "Antrean layanan", href: "/antrean-layanan" },
   ],
   admin: [
-    { key: "apps", label: "Aplikasi", href: "/apps" },
-    { key: "admin-dataset", label: "Dataset", href: "/admin/dataset" },
-    { key: "admin-upload", label: "Impor CSV", href: "/admin/impor" },
-    { key: "admin-preprocess", label: "Preprocessing", href: "/admin/preprocessing" },
-    { key: "admin-labeling", label: "Pelabelan", href: "/admin/pelabelan" },
-    { key: "evaluation", label: "Evaluasi", href: "/evaluasi" },
-    { key: "admin-audit", label: "Log aktivitas", href: "/admin/log" },
+    { key: "admin-dataset", label: "Dashboard", href: "/admin/dashboard" },
+    { key: "apps", label: "Aplikasi", href: "/admin/apps" },
+    { key: "admin-upload", label: "Imports", href: "/admin/imports" },
+    { key: "admin-audit", label: "Log aktivitas", href: "/a/log" },
   ],
 };
 
@@ -115,7 +112,10 @@ export function WorkspaceShell({
           </div>
         </Link>
 
-        <nav aria-label="Main navigation" className="mt-2 flex w-[184px] flex-col gap-3">
+        <nav
+          aria-label="Main navigation"
+          className="mt-2 flex w-[184px] flex-col gap-3"
+        >
           {navItems.map((item) => {
             const isActive = item.key === activeNav;
             return (
@@ -158,7 +158,9 @@ export function WorkspaceShell({
           />
         </header>
 
-        <main className="flex flex-1 flex-col gap-6 p-6 md:p-8">{children}</main>
+        <main className="flex flex-1 flex-col gap-6 p-6 md:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );

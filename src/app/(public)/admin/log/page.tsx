@@ -1,14 +1,5 @@
-import { AdminAuditLogView } from "@/features/admin/containers/AdminAuditLogView";
-import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
+import { redirect } from "next/navigation";
 
-export default function AdminLogPage() {
-  return (
-    <WorkspaceShell
-      breadcrumb="Workspace  /  Log aktivitas"
-      activeNav="admin-audit"
-      role="admin"
-    >
-      <AdminAuditLogView />
-    </WorkspaceShell>
-  );
+export default function AdminLogRedirectPage() {
+  redirect("/a/log");
 }

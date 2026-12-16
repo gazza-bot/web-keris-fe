@@ -1,11 +1,15 @@
-export type AppCategory = "Semua" | "Keuangan" | "Pendidikan" | "Belanja";
+import type { AppCategoryName } from "@/shared/lib/apps-catalog";
+
+export type AppCategory = "Semua" | AppCategoryName;
 
 export type AppDirectoryItem = {
   slug: string;
   name: string;
-  category: Exclude<AppCategory, "Semua">;
+  category: AppCategoryName;
   platform: string;
+  reviewCount: number;
   reviewCountLabel: string;
+  averageRating: number;
   sentimentSummary: string;
   statusLabel: string;
 };

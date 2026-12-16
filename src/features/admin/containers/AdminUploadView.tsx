@@ -58,7 +58,8 @@ export function AdminUploadView() {
 
         <div className="rounded-[12px] border-l-4 border-success bg-success-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Validasi struktur berhasil. Pemeriksaan duplikat dan kelayakan teks dilakukan pada preprocessing.
+            Validasi struktur berhasil. Pemeriksaan duplikat dan kelayakan teks
+            dilakukan pada preprocessing.
           </p>
         </div>
 
@@ -117,7 +118,8 @@ export function AdminUploadView() {
 
         <div className="rounded-[12px] border-l-4 border-danger bg-danger-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Kolom wajib `review_text` atau format tanggal `YYYY-MM-DD` tidak sesuai pada beberapa baris. Perbaiki file sebelum melanjutkan.
+            Kolom wajib `review_text` atau format tanggal `YYYY-MM-DD` tidak
+            sesuai pada beberapa baris. Perbaiki file sebelum melanjutkan.
           </p>
         </div>
 
@@ -140,7 +142,9 @@ export function AdminUploadView() {
                 <tr>
                   <td className="px-4 py-3">Baris 42</td>
                   <td className="px-4 py-3">rating</td>
-                  <td className="px-4 py-3">Nilai rating di luar rentang 1–5</td>
+                  <td className="px-4 py-3">
+                    Nilai rating di luar rentang 1–5
+                  </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3">Baris 88</td>
@@ -269,14 +273,16 @@ export function AdminUploadView() {
             </div>
           </div>
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-            CSV mentah: lanjutkan preprocessing. CSV yang sudah diproses: tinjau dan lewati tahap yang sesuai.
+            CSV mentah: lanjutkan preprocessing. CSV yang sudah diproses: tinjau
+            dan lewati tahap yang sesuai.
           </p>
         </aside>
       </section>
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Scope revisi: dashboard kini mencakup preprocessing setelah impor. Scraping tetap dikerjakan di luar dashboard.
+          Scope revisi: dashboard kini mencakup preprocessing setelah impor.
+          Scraping tetap dikerjakan di luar dashboard.
         </p>
       </div>
     </>

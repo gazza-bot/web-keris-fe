@@ -228,16 +228,21 @@ export function AdminPreprocessView() {
               Kebijakan pembuangan
             </h2>
             <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {"Duplikat: simpan baris pertama.\nTeks kosong: keluarkan.\nTeks kosong setelah diproses: keluarkan.\nDi luar periode: keluarkan."}
+              {
+                "Duplikat: simpan baris pertama.\nTeks kosong: keluarkan.\nTeks kosong setelah diproses: keluarkan.\nDi luar periode: keluarkan."
+              }
             </p>
             <span className="text-[24px] font-bold leading-[1.45] text-warning">
               500 kandidat dibuang
             </span>
             <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {"400 duplikat\n60 teks kosong\n30 di luar periode\n10 kosong setelah preprocessing"}
+              {
+                "400 duplikat\n60 teks kosong\n30 di luar periode\n10 kosong setelah preprocessing"
+              }
             </p>
             <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-              Data dibuang dipisahkan ke log, bukan dihapus permanen. Tinjau sebelum menerapkan.
+              Data dibuang dipisahkan ke log, bukan dihapus permanen. Tinjau
+              sebelum menerapkan.
             </p>
           </div>
           <div className="pt-2">
@@ -250,7 +255,8 @@ export function AdminPreprocessView() {
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Jika CSV sudah dipreprocessing oleh tim lain, tahapan dapat dilewati setelah format dan metadata diperiksa. Konfigurasi disimpan per versi.
+          Jika CSV sudah dipreprocessing oleh tim lain, tahapan dapat dilewati
+          setelah format dan metadata diperiksa. Konfigurasi disimpan per versi.
         </p>
       </div>
     </>

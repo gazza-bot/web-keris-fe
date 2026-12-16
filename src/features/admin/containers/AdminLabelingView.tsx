@@ -8,12 +8,7 @@ import { FilterChip } from "@/shared/components/ui/FilterChip";
 import { MetricCard } from "@/shared/components/ui/MetricCard";
 
 type LabelingSubView =
-  | "setup"
-  | "results"
-  | "review"
-  | "saved"
-  | "publish"
-  | "published";
+  "setup" | "results" | "review" | "saved" | "publish" | "published";
 
 export function AdminLabelingView() {
   const [subView, setSubView] = useState<LabelingSubView>("setup");
@@ -34,7 +29,8 @@ export function AdminLabelingView() {
 
         <div className="rounded-[12px] border-l-4 border-success bg-success-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Publikasi berhasil dicatat di log aktivitas. Analyst dan Customer Service kini melihat data v4.
+            Publikasi berhasil dicatat di log aktivitas. Analyst dan Customer
+            Service kini melihat data v4.
           </p>
         </div>
       </>
@@ -59,7 +55,8 @@ export function AdminLabelingView() {
             619 review belum ditinjau
           </h2>
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-            Publikasi ditahan pada skenario ini sampai antrean tinjauan diselesaikan atau dikonfirmasi siap terbit.
+            Publikasi ditahan pada skenario ini sampai antrean tinjauan
+            diselesaikan atau dikonfirmasi siap terbit.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <FilterChip active>Preprocessing selesai</FilterChip>
@@ -78,7 +75,8 @@ export function AdminLabelingView() {
 
         <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Dataset aktif v3 tetap dipakai di dashboard sampai v4 siap dan dipublikasikan.
+            Dataset aktif v3 tetap dipakai di dashboard sampai v4 siap dan
+            dipublikasikan.
           </p>
         </div>
       </>
@@ -100,7 +98,8 @@ export function AdminLabelingView() {
 
         <div className="rounded-[12px] border-l-4 border-success bg-success-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Koreksi dicatat di log aktivitas tanpa menimpa teks asli. Distribusi sentimen diperbarui otomatis.
+            Koreksi dicatat di log aktivitas tanpa menimpa teks asli. Distribusi
+            sentimen diperbarui otomatis.
           </p>
         </div>
       </>
@@ -176,7 +175,8 @@ export function AdminLabelingView() {
 
         <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Koreksi ini mengubah label Negatif menjadi {selectedSentiment}. Hasil akhir akan menghitung ulang distribusi setelah penyimpanan.
+            Koreksi ini mengubah label Negatif menjadi {selectedSentiment}.
+            Hasil akhir akan menghitung ulang distribusi setelah penyimpanan.
           </p>
         </div>
       </>
@@ -230,7 +230,9 @@ export function AdminLabelingView() {
                 Cakupan data
               </h2>
               <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-                {"10.500 masuk\n500 dibuang sebelum analisis\n10.000 diprediksi\n620 masuk antrean tinjauan"}
+                {
+                  "10.500 masuk\n500 dibuang sebelum analisis\n10.000 diprediksi\n620 masuk antrean tinjauan"
+                }
               </p>
               <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
                 620 merupakan bagian dari 10.000, bukan data tambahan.
@@ -249,7 +251,8 @@ export function AdminLabelingView() {
                 Tinjau sebelum publikasi
               </h2>
               <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-                Periksa label berkeyakinan rendah dan sampel lintas sentimen. Koreksi dicatat tanpa mengubah teks asli.
+                Periksa label berkeyakinan rendah dan sampel lintas sentimen.
+                Koreksi dicatat tanpa mengubah teks asli.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -265,7 +268,8 @@ export function AdminLabelingView() {
 
         <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Prediksi seluruh data bukan ukuran akurasi. Kinerja model memerlukan set uji dengan label acuan manusia.
+            Prediksi seluruh data bukan ukuran akurasi. Kinerja model memerlukan
+            set uji dengan label acuan manusia.
           </p>
         </div>
       </>
@@ -290,7 +294,9 @@ export function AdminLabelingView() {
             Model sentimen v1.2
           </h2>
           <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-            {"Model klasifikasi terlatih · Input TF-IDF\nBahasa Indonesia · Sumber label: prediksi model"}
+            {
+              "Model klasifikasi terlatih · Input TF-IDF\nBahasa Indonesia · Sumber label: prediksi model"
+            }
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <FilterChip>Positif</FilterChip>
@@ -302,7 +308,8 @@ export function AdminLabelingView() {
             Klasifikasi isu & topik
           </h3>
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-            Tahap terpisah memberi label Functional, Organizational Service, dan topik. Satu review dapat memiliki lebih dari satu label isu.
+            Tahap terpisah memberi label Functional, Organizational Service, dan
+            topik. Satu review dapat memiliki lebih dari satu label isu.
           </p>
           <div>
             <FilterChip active>Keyakinan rendah → antrean tinjauan</FilterChip>
@@ -315,10 +322,13 @@ export function AdminLabelingView() {
               Ringkasan proses
             </h2>
             <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {"Input: 10.000 review\nData dibuang: 500\nModel: v1.2\nTF-IDF: vocabulary tersimpan\nStatus dataset: draf"}
+              {
+                "Input: 10.000 review\nData dibuang: 500\nModel: v1.2\nTF-IDF: vocabulary tersimpan\nStatus dataset: draf"
+              }
             </p>
             <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-              Label acuan manusia untuk evaluasi model disimpan terpisah dari hasil prediksi.
+              Label acuan manusia untuk evaluasi model disimpan terpisah dari
+              hasil prediksi.
             </p>
           </div>
           <div className="pt-2">
@@ -331,7 +341,8 @@ export function AdminLabelingView() {
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Label otomatis adalah hasil prediksi. Review berkeyakinan rendah diprioritaskan untuk pemeriksaan manusia.
+          Label otomatis adalah hasil prediksi. Review berkeyakinan rendah
+          diprioritaskan untuk pemeriksaan manusia.
         </p>
       </div>
     </>

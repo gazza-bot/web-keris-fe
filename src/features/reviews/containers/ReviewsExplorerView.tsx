@@ -13,7 +13,11 @@ import {
   POSITIVE_REVIEWS,
   SENTIMENT_FILTERS,
 } from "../constants";
-import type { IssueClassification, ReviewItem, ReviewSentiment } from "../types";
+import type {
+  IssueClassification,
+  ReviewItem,
+  ReviewSentiment,
+} from "../types";
 
 type ReviewsMode = "explorer" | "positive" | "filter";
 
@@ -22,7 +26,8 @@ export function ReviewsExplorerView() {
   const [mode, setMode] = useState<ReviewsMode>("explorer");
   const [selectedReview, setSelectedReview] = useState<ReviewItem | null>(null);
   const [query, setQuery] = useState("");
-  const [sentimentFilter, setSentimentFilter] = useState<ReviewSentiment>("Negatif");
+  const [sentimentFilter, setSentimentFilter] =
+    useState<ReviewSentiment>("Negatif");
   const [issueFilter, setIssueFilter] = useState<IssueClassification>("Semua");
 
   const filteredReviews = useMemo(() => {
@@ -72,7 +77,9 @@ export function ReviewsExplorerView() {
               <FilterChip>{selectedReview.topic}</FilterChip>
             </div>
             <p className="whitespace-pre-line text-[13px] font-normal leading-[1.45] text-text-secondary">
-              {"Teks asli disimpan untuk penelusuran bukti.\nLabel AI belum otomatis menjadi fakta penyebab masalah."}
+              {
+                "Teks asli disimpan untuk penelusuran bukti.\nLabel AI belum otomatis menjadi fakta penyebab masalah."
+              }
             </p>
             <div className="pt-1">
               <Link href="/rekomendasi" className={buttonClasses("primary")}>
@@ -135,21 +142,27 @@ export function ReviewsExplorerView() {
 
         <section className="flex flex-col gap-4 rounded-[12px] border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-normal text-text-primary">Aplikasi</span>
+            <span className="text-[13px] font-normal text-text-primary">
+              Aplikasi
+            </span>
             <div>
               <FilterChip active>NusaPay</FilterChip>
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-normal text-text-primary">Periode</span>
+            <span className="text-[13px] font-normal text-text-primary">
+              Periode
+            </span>
             <div>
               <FilterChip active>1–30 November 2026</FilterChip>
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-normal text-text-primary">Sentimen</span>
+            <span className="text-[13px] font-normal text-text-primary">
+              Sentimen
+            </span>
             <div className="flex flex-wrap gap-2">
               {SENTIMENT_FILTERS.map((sentiment) => (
                 <FilterChip
@@ -181,7 +194,9 @@ export function ReviewsExplorerView() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-normal text-text-primary">Topik</span>
+            <span className="text-[13px] font-normal text-text-primary">
+              Topik
+            </span>
             <div>
               <FilterChip active>Transfer gagal</FilterChip>
             </div>
@@ -199,7 +214,8 @@ export function ReviewsExplorerView() {
 
         <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Gunakan filter untuk mempersempit hasil berdasarkan aplikasi, sentimen, atau topik.
+            Gunakan filter untuk mempersempit hasil berdasarkan aplikasi,
+            sentimen, atau topik.
           </p>
         </div>
       </>
@@ -267,7 +283,10 @@ export function ReviewsExplorerView() {
         title="Bukti di balik insight"
         description="NusaPay · Transfer gagal · 1.000 review ditemukan"
         action={
-          <Link href="/analisis?app=nusapay" className={buttonClasses("outline")}>
+          <Link
+            href="/analisis?app=nusapay"
+            className={buttonClasses("outline")}
+          >
             Kembali ke analisis
           </Link>
         }

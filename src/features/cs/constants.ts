@@ -26,7 +26,8 @@ export const CS_QUEUE_ITEMS: ServiceQueueItem[] = [
   {
     id: "RV-01065",
     summary: "RV-01065 · Lama mendapat jawaban CS.",
-    fullText: "“Sudah menunggu balasan CS lebih dari dua hari belum ada kejelasan.”",
+    fullText:
+      "“Sudah menunggu balasan CS lebih dari dua hari belum ada kejelasan.”",
     topic: "Respons CS lambat",
     status: "Dalam tinjauan",
     tags: ["Negatif", "Organizational Service"],

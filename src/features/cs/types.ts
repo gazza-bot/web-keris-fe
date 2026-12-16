@@ -1,4 +1,5 @@
-export type ServiceQueueStatus = "Belum ditinjau" | "Dalam tinjauan" | "Ditinjau";
+export type ServiceQueueStatus =
+  "Belum ditinjau" | "Dalam tinjauan" | "Ditinjau";
 
 export type ServiceQueueItem = {
   id: string;

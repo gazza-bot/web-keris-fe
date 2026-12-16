@@ -61,7 +61,8 @@ export function AiModeView() {
             Transfer gagal paling sering dikeluhkan
           </h2>
           <p className="text-[16px] font-normal leading-[1.45] text-text-primary">
-            1.000 dari 2.800 review negatif membahas transfer gagal (35,7%). Keluhan berikutnya adalah kesulitan login dan respons CS lambat.
+            1.000 dari 2.800 review negatif membahas transfer gagal (35,7%).
+            Keluhan berikutnya adalah kesulitan login dan respons CS lambat.
           </p>
 
           <TopicProgressList
@@ -71,7 +72,10 @@ export function AiModeView() {
           />
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link href="/analisis?app=nusapay" className={buttonClasses("outline")}>
+            <Link
+              href="/analisis?app=nusapay"
+              className={buttonClasses("outline")}
+            >
               Buka analisis NusaPay
             </Link>
             <Link href="/reviews" className={buttonClasses("primary")}>
@@ -86,7 +90,9 @@ export function AiModeView() {
               Sumber jawaban
             </h3>
             <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {"Dataset NusaPay v3\n1–30 November 2026\n10.000 review dianalisis"}
+              {
+                "Dataset NusaPay v3\n1–30 November 2026\n10.000 review dianalisis"
+              }
             </p>
 
             <h4 className="text-[12px] font-normal leading-[1.45] text-text-primary">
@@ -100,7 +106,8 @@ export function AiModeView() {
               Perlu diperhatikan
             </h4>
             <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-              Jawaban merupakan ringkasan review, bukan diagnosis penyebab teknis.
+              Jawaban merupakan ringkasan review, bukan diagnosis penyebab
+              teknis.
             </p>
           </div>
 

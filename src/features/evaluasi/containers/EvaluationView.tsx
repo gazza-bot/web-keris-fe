@@ -45,7 +45,10 @@ export function EvaluationView() {
             title="Evaluasi seluruh data"
             description="Cakupan seluruh workspace · 6 aplikasi · November 2026"
             action={
-              <Link href="/rekomendasi?mode=export" className={buttonClasses("outline")}>
+              <Link
+                href="/rekomendasi?mode=export"
+                className={buttonClasses("outline")}
+              >
                 Ekspor evaluasi
               </Link>
             }
@@ -88,7 +91,9 @@ export function EvaluationView() {
                   58% positif
                 </span>
                 <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-                  {"27.840 positif · 11.760 negatif\n5.040 netral · 3.360 campuran"}
+                  {
+                    "27.840 positif · 11.760 negatif\n5.040 netral · 3.360 campuran"
+                  }
                 </p>
                 <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
                   58% + 24,5% + 10,5% + 7% = 100%
@@ -107,10 +112,13 @@ export function EvaluationView() {
                   Kinerja model memiliki cakupan berbeda
                 </h2>
                 <p className="text-[12px] font-normal leading-[1.45] text-text-primary">
-                  Evaluasi model memakai 1.000 review uji berlabel acuan manusia, bukan seluruh 48.000 prediksi.
+                  Evaluasi model memakai 1.000 review uji berlabel acuan
+                  manusia, bukan seluruh 48.000 prediksi.
                 </p>
                 <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-                  {"Accuracy 88% · Macro-F1 0,839 · Model v1.2\nDataset uji tetap; tidak digunakan untuk pelatihan."}
+                  {
+                    "Accuracy 88% · Macro-F1 0,839 · Model v1.2\nDataset uji tetap; tidak digunakan untuk pelatihan."
+                  }
                 </p>
               </div>
               <div className="pt-2">
@@ -214,7 +222,9 @@ export function EvaluationView() {
                   <tbody className="divide-y divide-border text-[14px] text-text-primary">
                     {CONFUSION_MATRIX_ROWS.map((row) => (
                       <tr key={row.actual}>
-                        <td className="px-3 py-2.5 font-medium">{row.actual}</td>
+                        <td className="px-3 py-2.5 font-medium">
+                          {row.actual}
+                        </td>
                         <td className="px-3 py-2.5">{row.positive}</td>
                         <td className="px-3 py-2.5">{row.negative}</td>
                         <td className="px-3 py-2.5">{row.neutral}</td>
@@ -232,16 +242,21 @@ export function EvaluationView() {
                   Cakupan evaluasi
                 </h2>
                 <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-                  {"5.000 review benchmark berlabel manusia:\n4.000 untuk train\n1.000 untuk test tetap"}
+                  {
+                    "5.000 review benchmark berlabel manusia:\n4.000 untuk train\n1.000 untuk test tetap"
+                  }
                 </p>
                 <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-                  TF-IDF di-fit hanya pada train. Duplikat dipisahkan sebelum pembagian data. Evaluasi ini mengukur sentimen, bukan akurasi label isu.
+                  TF-IDF di-fit hanya pada train. Duplikat dipisahkan sebelum
+                  pembagian data. Evaluasi ini mengukur sentimen, bukan akurasi
+                  label isu.
                 </p>
                 <h3 className="text-[20px] font-medium leading-[1.45] text-text-primary">
                   Baca hasil dengan konteks
                 </h3>
                 <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-                  Distribusi test: 500 positif, 300 negatif, 100 netral, 100 campuran. Kelas campuran dan netral perlu perhatian.
+                  Distribusi test: 500 positif, 300 negatif, 100 netral, 100
+                  campuran. Kelas campuran dan netral perlu perhatian.
                 </p>
               </div>
               <div className="pt-2">
@@ -254,7 +269,8 @@ export function EvaluationView() {
 
           <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
             <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-              Ringkasan seluruh 48.000 review ditampilkan terpisah. Prediksi tanpa label acuan tidak dapat dihitung akurasinya.
+              Ringkasan seluruh 48.000 review ditampilkan terpisah. Prediksi
+              tanpa label acuan tidak dapat dihitung akurasinya.
             </p>
           </div>
         </>
@@ -304,7 +320,8 @@ export function EvaluationView() {
 
           <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
             <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-              Angka dihitung dari confusion matrix pada halaman sebelumnya. Akurasi = 880 / 1.000 = 88%.
+              Angka dihitung dari confusion matrix pada halaman sebelumnya.
+              Akurasi = 880 / 1.000 = 88%.
             </p>
           </div>
 
@@ -313,7 +330,9 @@ export function EvaluationView() {
               Apa yang perlu diperbaiki?
             </h2>
             <p className="text-[13px] font-normal leading-[1.45] text-text-secondary">
-              Periksa contoh salah prediksi pada kelas netral dan campuran. Tambahkan label acuan yang konsisten sebelum melatih versi berikutnya.
+              Periksa contoh salah prediksi pada kelas netral dan campuran.
+              Tambahkan label acuan yang konsisten sebelum melatih versi
+              berikutnya.
             </p>
           </section>
         </>

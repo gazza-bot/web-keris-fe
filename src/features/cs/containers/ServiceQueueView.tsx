@@ -16,7 +16,9 @@ export function ServiceQueueView() {
   const [items, setItems] = useState<ServiceQueueItem[]>(CS_QUEUE_ITEMS);
   const [selectedId, setSelectedId] = useState<string>(CS_QUEUE_ITEMS[0].id);
   const [onlyUnreviewed, setOnlyUnreviewed] = useState(true);
-  const [internalNote, setInternalNote] = useState(CS_QUEUE_ITEMS[0].defaultNote);
+  const [internalNote, setInternalNote] = useState(
+    CS_QUEUE_ITEMS[0].defaultNote,
+  );
 
   const selectedItem = useMemo(
     () => items.find((item) => item.id === selectedId) ?? items[0],
@@ -58,7 +60,8 @@ export function ServiceQueueView() {
 
         <div className="rounded-[12px] border-l-4 border-success bg-success-soft px-5 py-4">
           <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-            Catatan ini hanya untuk tim internal. Tidak ada pesan yang dikirim ke pengguna.
+            Catatan ini hanya untuk tim internal. Tidak ada pesan yang dikirim
+            ke pengguna.
           </p>
         </div>
 
@@ -228,7 +231,8 @@ export function ServiceQueueView() {
       </section>
 
       <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-        Antrean ini untuk meninjau feedback. Membalas pengguna memerlukan kanal layanan terpisah.
+        Antrean ini untuk meninjau feedback. Membalas pengguna memerlukan kanal
+        layanan terpisah.
       </p>
     </>
   );

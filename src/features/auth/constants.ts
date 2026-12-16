@@ -11,7 +11,8 @@ export const ROLE_OPTIONS: RoleOption[] = [
   {
     id: "customer-service",
     title: "Customer Service",
-    description: "Prioritaskan feedback pelayanan\ndan simpan tinjauan internal.",
+    description:
+      "Prioritaskan feedback pelayanan\ndan simpan tinjauan internal.",
     ctaLabel: "Masuk sebagai CS",
     href: "/antrean-layanan",
   },

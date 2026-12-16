@@ -3,7 +3,10 @@ import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
 
 export default function EvaluasiPage() {
   return (
-    <WorkspaceShell breadcrumb="Workspace  /  Evaluasi seluruh data" activeNav="evaluation">
+    <WorkspaceShell
+      breadcrumb="Workspace  /  Evaluasi seluruh data"
+      activeNav="evaluation"
+    >
       <EvaluationView />
     </WorkspaceShell>
   );

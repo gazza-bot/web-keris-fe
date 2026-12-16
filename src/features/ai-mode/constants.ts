@@ -1,6 +1,7 @@
 import type { TopicItem } from "@/shared/components/TopicProgressList";
 
-export const AI_DEFAULT_PROMPT = "Apa keluhan utama NusaPay pada November 2026?";
+export const AI_DEFAULT_PROMPT =
+  "Apa keluhan utama NusaPay pada November 2026?";
 
 export const AI_CONTEXT_CHIPS = [
   "NusaPay",

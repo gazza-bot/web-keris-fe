@@ -25,7 +25,10 @@ export function RecommendationsView({
           title="Ringkasan siap ditinjau"
           description="NusaPay · dataset v3 · November 2026"
           action={
-            <Link href="/analisis?app=nusapay" className={buttonClasses("outline")}>
+            <Link
+              href="/analisis?app=nusapay"
+              className={buttonClasses("outline")}
+            >
               Kembali ke analisis
             </Link>
           }
@@ -42,7 +45,9 @@ export function RecommendationsView({
             54% positif · 28% negatif · 11% netral · 7% campuran
           </p>
           <p className="whitespace-pre-line text-[12px] font-normal leading-[1.45] text-text-secondary">
-            {"Keluhan utama: transfer gagal, 1.000 review.\nApresiasi utama: kemudahan transaksi, 2.100 review."}
+            {
+              "Keluhan utama: transfer gagal, 1.000 review.\nApresiasi utama: kemudahan transaksi, 2.100 review."
+            }
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -58,7 +63,8 @@ export function RecommendationsView({
           </div>
 
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-            Ini pratinjau ringkasan ({exportFormat}). Belum ada file yang diunduh.
+            Ini pratinjau ringkasan ({exportFormat}). Belum ada file yang
+            diunduh.
           </p>
 
           <div className="pt-1">
@@ -83,7 +89,10 @@ export function RecommendationsView({
         }
       />
 
-      <nav aria-label="Analytics navigation" className="flex flex-wrap items-center gap-2">
+      <nav
+        aria-label="Analytics navigation"
+        className="flex flex-wrap items-center gap-2"
+      >
         <Link
           href="/analisis?app=nusapay"
           className="inline-flex items-center rounded-lg border border-border bg-surface px-3 py-2 text-[12px] font-semibold leading-[1.45] text-text-secondary transition-colors hover:bg-canvas hover:text-text-primary"
@@ -130,7 +139,8 @@ export function RecommendationsView({
 
       <div className="rounded-[12px] border border-border bg-brand-soft px-5 py-4">
         <p className="text-[13px] font-normal leading-[1.45] text-text-primary">
-          Rekomendasi bersifat usulan; tidak membuktikan penyebab teknis atau menjanjikan hasil perbaikan.
+          Rekomendasi bersifat usulan; tidak membuktikan penyebab teknis atau
+          menjanjikan hasil perbaikan.
         </p>
       </div>
     </>

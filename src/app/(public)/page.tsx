@@ -1,10 +1,10 @@
-import { RoleSelectionView } from "@/features/auth/containers/RoleSelectionView";
-import { WorkspaceShell } from "@/shared/components/WorkspaceShell";
+import { LandingView } from "@/features/landing/containers/LandingView";
+import { PublicShell } from "@/shared/components/PublicShell";
 
 export default function HomePage() {
   return (
-    <WorkspaceShell breadcrumb="Workspace  /  Masuk & pilih peran">
-      <RoleSelectionView />
-    </WorkspaceShell>
+    <PublicShell>
+      <LandingView />
+    </PublicShell>
   );
 }
