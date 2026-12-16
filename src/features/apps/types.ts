@@ -1,11 +1,39 @@
-import type { AppCategoryName } from "@/shared/lib/apps-catalog";
+export type AppCategory = string;
 
-export type AppCategory = "Semua" | AppCategoryName;
+export type BackendApp = {
+  id: string;
+  name: string;
+  play_store_id: string;
+  category: string;
+};
+
+export type BackendCategory = {
+  id: string;
+  name: string;
+};
+
+export type CreateAppPayload = {
+  name: string;
+  play_store_id: string;
+  category: string;
+};
+
+export type UpdateAppPayload = {
+  appId: string;
+  name?: string;
+  category?: string;
+};
+
+export type CreateCategoryPayload = {
+  name: string;
+};
 
 export type AppDirectoryItem = {
+  id: string;
   slug: string;
   name: string;
-  category: AppCategoryName;
+  playStoreId: string;
+  category: string;
   platform: string;
   reviewCount: number;
   reviewCountLabel: string;

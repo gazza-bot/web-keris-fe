@@ -1,33 +1,82 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useAppsQuery } from "@/features/apps/hooks";
+import {
+  useDeleteImportMutation,
+  useImportsQuery,
+} from "@/features/imports/hooks";
+import type { ImportStatus } from "@/features/imports/types";
 import { AppLogo } from "@/shared/components/AppLogo";
 import { PageHeading } from "@/shared/components/PageHeading";
-import { Button } from "@/shared/components/ui/Button";
-import { APP_CATALOG } from "@/shared/lib/apps-catalog";
-import { ADMIN_IMPORT_RECORDS } from "../constants";
+import { Button, buttonClasses } from "@/shared/components/ui/Button";
 
 type SortOrder = "newest" | "oldest";
+
+const STATUS_STYLE: Record<ImportStatus, { label: string; badge: string }> = {
+  pending: { label: "Menunggu", badge: "bg-canvas text-text-secondary" },
+  processing: { label: "Diproses", badge: "bg-brand-soft text-brand" },
+  labeling: { label: "Pelabelan AI", badge: "bg-warning-soft text-warning" },
+  completed: { label: "Selesai", badge: "bg-success-soft text-success" },
+  failed: { label: "Gagal", badge: "bg-danger-soft text-danger" },
+};
+
+function formatBytes(bytes: number): string {
+  if (!bytes) return "0 B";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function formatDateTime(iso: string): string {
+  if (!iso) return "-";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
 
 export function AdminImportsView() {
   const [selectedApp, setSelectedApp] = useState<string>("all");
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const appsQuery = useAppsQuery();
+  const importsQuery = useImportsQuery({
+    appId: selectedApp === "all" ? undefined : selectedApp,
+  });
+  const deleteImportMutation = useDeleteImportMutation();
+
+  const apps = useMemo(() => appsQuery.data ?? [], [appsQuery.data]);
+  const appNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const app of apps) {
+      map.set(app.id, app.name);
+    }
+    return map;
+  }, [apps]);
 
   const filteredImports = useMemo(() => {
-    const items = ADMIN_IMPORT_RECORDS.filter((item) => {
-      const matchesApp = selectedApp === "all" || item.appSlug === selectedApp;
-      const matchesDate = !selectedDate || item.importedDate === selectedDate;
-      return matchesApp && matchesDate;
+    const items = (importsQuery.data ?? []).filter((item) => {
+      const dateStr = item.created_at ? item.created_at.slice(0, 10) : "";
+      const matchesDate = !selectedDate || dateStr === selectedDate;
+      return matchesDate;
     });
 
     return [...items].sort((a, b) => {
-      const timeA = new Date(a.importedAt).getTime();
-      const timeB = new Date(b.importedAt).getTime();
+      const timeA = new Date(a.created_at).getTime();
+      const timeB = new Date(b.created_at).getTime();
       return sortOrder === "newest" ? timeB - timeA : timeA - timeB;
     });
-  }, [selectedApp, selectedDate, sortOrder]);
+  }, [importsQuery.data, selectedDate, sortOrder]);
 
   function handleResetFilters() {
     setSelectedApp("all");
@@ -35,12 +84,46 @@ export function AdminImportsView() {
     setSortOrder("newest");
   }
 
+  async function handleDelete(importId: string) {
+    setDeleteError(null);
+    try {
+      await deleteImportMutation.mutateAsync(importId);
+      if (expandedId === importId) {
+        setExpandedId(null);
+      }
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error ? err.message : "Gagal menghapus impor.",
+      );
+    }
+  }
+
   return (
     <>
       <PageHeading
         title="Imports"
         description="Telusuri riwayat impor dataset ulasan berdasarkan aplikasi, tanggal impor, dan urutan waktu."
+        action={
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              onClick={() => void importsQuery.refetch()}
+              disabled={importsQuery.isFetching}
+            >
+              {importsQuery.isFetching ? "Menyegarkan..." : "Segarkan"}
+            </Button>
+            <Link href="/admin/impor" className={buttonClasses("primary")}>
+              Impor CSV
+            </Link>
+          </div>
+        }
       />
+
+      {deleteError ? (
+        <div className="rounded-[12px] border border-danger bg-danger-soft px-4 py-3 text-[13px] text-danger">
+          {deleteError}
+        </div>
+      ) : null}
 
       <section
         aria-label="Filter dan penyortiran imports"
@@ -61,8 +144,8 @@ export function AdminImportsView() {
               className="h-[42px] rounded-lg border border-border bg-surface px-3 text-[14px] text-text-primary outline-none transition-colors focus:border-brand"
             >
               <option value="all">Semua aplikasi</option>
-              {APP_CATALOG.map((app) => (
-                <option key={app.slug} value={app.slug}>
+              {apps.map((app) => (
+                <option key={app.id} value={app.id}>
                   {app.name}
                 </option>
               ))}
@@ -123,19 +206,33 @@ export function AdminImportsView() {
       </section>
 
       <section aria-label="Daftar imports" className="flex flex-col gap-3">
-        {filteredImports.length === 0 ? (
+        {importsQuery.isLoading ? (
+          <div className="rounded-[12px] border border-border bg-surface p-8 text-center text-[13px] text-text-secondary shadow-[var(--shadow-card)]">
+            Memuat riwayat impor...
+          </div>
+        ) : importsQuery.isError ? (
+          <div className="rounded-[12px] border border-danger bg-danger-soft p-6 text-center text-[13px] text-danger">
+            Gagal memuat riwayat impor dari server.
+          </div>
+        ) : filteredImports.length === 0 ? (
           <div className="rounded-[12px] border border-border bg-surface p-8 text-center shadow-[var(--shadow-card)]">
             <p className="text-[15px] font-semibold text-text-primary">
               Tidak ada data impor yang cocok
             </p>
             <p className="mt-1 text-[13px] text-text-secondary">
-              Ubah pilihan aplikasi atau tanggal impor untuk melihat riwayat
-              lainnya.
+              Ubah pilihan aplikasi atau unggah dataset CSV baru melalui halaman
+              Impor.
             </p>
           </div>
         ) : (
           filteredImports.map((item) => {
             const isExpanded = expandedId === item.id;
+            const appName = appNameById.get(item.app_id) ?? item.app_id;
+            const statusStyle = STATUS_STYLE[item.status] ?? {
+              label: item.status,
+              badge: "bg-canvas text-text-secondary",
+            };
+
             return (
               <article
                 key={item.id}
@@ -143,42 +240,56 @@ export function AdminImportsView() {
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-3.5">
-                    <AppLogo
-                      slug={item.appSlug}
-                      name={item.appName}
-                      size="md"
-                    />
+                    <AppLogo slug={item.app_id} name={appName} size="md" />
                     <div className="flex flex-col gap-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="text-[15px] font-semibold text-text-primary">
-                          {item.appName}
+                          {appName}
                         </h2>
-                        <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-success">
-                          {item.status}
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusStyle.badge}`}
+                        >
+                          {statusStyle.label}
                         </span>
                         <span className="rounded-md border border-border bg-canvas px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                          {item.version}
+                          {item.cleaning_version || "v1"}
                         </span>
                       </div>
                       <p className="text-[13px] font-medium text-text-secondary">
-                        {item.fileName}
+                        {item.filename} ({formatBytes(item.size_bytes)})
                       </p>
                       <p className="text-[12px] text-text-secondary">
-                        {item.importedTimeLabel} ·{" "}
-                        {item.totalRows.toLocaleString("id-ID")} baris total
+                        {formatDateTime(item.created_at)} ·{" "}
+                        {item.counts.total_rows.toLocaleString("id-ID")} baris
+                        total
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center justify-end">
+                  <div className="flex shrink-0 items-center justify-end gap-2">
                     <Button
                       variant="outline"
-                      onClick={() => setExpandedId(isExpanded ? null : item.id)}
+                      onClick={() =>
+                        setExpandedId(isExpanded ? null : item.id)
+                      }
                     >
                       {isExpanded ? "Tutup detail" : "Detail"}
                     </Button>
+                    <Button
+                      variant="outline"
+                      disabled={deleteImportMutation.isPending}
+                      onClick={() => void handleDelete(item.id)}
+                    >
+                      Hapus
+                    </Button>
                   </div>
                 </div>
+
+                {item.error ? (
+                  <p className="mt-3 rounded-lg bg-danger-soft px-3 py-2 text-[12px] text-danger">
+                    Error: {item.error}
+                  </p>
+                ) : null}
 
                 {isExpanded ? (
                   <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 text-[13px] sm:grid-cols-4">
@@ -186,7 +297,7 @@ export function AdminImportsView() {
                       <p className="text-[11px] text-text-secondary">
                         ID Impor
                       </p>
-                      <p className="mt-0.5 font-semibold text-text-primary">
+                      <p className="mt-0.5 truncate font-semibold text-text-primary">
                         {item.id}
                       </p>
                     </div>
@@ -195,23 +306,25 @@ export function AdminImportsView() {
                         Baris Valid
                       </p>
                       <p className="mt-0.5 font-semibold text-success">
-                        {item.validRows.toLocaleString("id-ID")} baris
+                        {item.counts.valid_rows.toLocaleString("id-ID")} baris
                       </p>
                     </div>
                     <div className="rounded-lg bg-canvas px-3.5 py-2.5">
                       <p className="text-[11px] text-text-secondary">
-                        Baris Dibuang
+                        Baris Ditolak
                       </p>
                       <p className="mt-0.5 font-semibold text-danger">
-                        {item.discardedRows.toLocaleString("id-ID")} baris
+                        {item.counts.rejected_rows.toLocaleString("id-ID")}{" "}
+                        baris
                       </p>
                     </div>
                     <div className="rounded-lg bg-canvas px-3.5 py-2.5">
                       <p className="text-[11px] text-text-secondary">
-                        Diimpor oleh
+                        Masuk / Diperbarui
                       </p>
                       <p className="mt-0.5 font-semibold text-text-primary">
-                        {item.actor}
+                        {item.counts.inserted_rows.toLocaleString("id-ID")} /{" "}
+                        {item.counts.updated_rows.toLocaleString("id-ID")}
                       </p>
                     </div>
                   </div>

@@ -13,8 +13,9 @@ import {
   getServerAdminSnapshot,
   readAdminSession,
   subscribeAdminSession,
-  writeAdminSession,
 } from "@/shared/lib/admin-auth";
+import { getAccessToken } from "@/shared/services/api-client";
+import { useLoginMutation } from "../hooks";
 
 export function AdminLoginView() {
   const router = useRouter();
@@ -31,32 +32,40 @@ export function AdminLoginView() {
     getServerAdminSnapshot,
   );
 
-  const [email, setEmail] = useState("admin@keris.ub.ac.id");
-  const [password, setPassword] = useState("keris-admin");
-  const [error, setError] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const loginMutation = useLoginMutation();
 
   useEffect(() => {
-    if (session) {
+    if (session && getAccessToken()) {
       router.replace(safeNext);
     }
   }, [session, safeNext, router]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password.trim()) {
-      setError("Email dan kata sandi wajib diisi.");
+      setValidationError("Email dan kata sandi wajib diisi.");
       return;
     }
 
-    setError(null);
-    writeAdminSession({
-      email: trimmedEmail,
-      name: "Admin Data",
-      loggedInAt: new Date().toISOString(),
-    });
-    router.replace(safeNext);
+    setValidationError(null);
+    try {
+      await loginMutation.mutateAsync({
+        email: trimmedEmail,
+        password,
+      });
+      router.replace(safeNext);
+    } catch {
+      // Error state is handled via loginMutation.error
+    }
   }
+
+  const errorMessage =
+    validationError ??
+    (loginMutation.error ? loginMutation.error.message : null);
 
   return (
     <div className="flex flex-1 items-center justify-center px-5 py-12 md:px-8">
@@ -111,14 +120,20 @@ export function AdminLoginView() {
             />
           </div>
 
-          {error ? (
+          {errorMessage ? (
             <p className="rounded-lg border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] text-danger">
-              {error}
+              {errorMessage}
             </p>
           ) : null}
 
-          <Button type="submit" className="mt-1 w-full">
-            Masuk ke Dasbor Admin
+          <Button
+            type="submit"
+            disabled={loginMutation.isPending}
+            className="mt-1 w-full"
+          >
+            {loginMutation.isPending
+              ? "Memverifikasi..."
+              : "Masuk ke Dasbor Admin"}
           </Button>
         </form>
 

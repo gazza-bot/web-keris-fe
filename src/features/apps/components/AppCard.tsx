@@ -8,7 +8,7 @@ type AppCardProps = {
 };
 
 export function AppCard({ app, href }: AppCardProps) {
-  const targetHref = href ?? `/apps/${app.slug}`;
+  const targetHref = href ?? `/apps/${app.id}`;
 
   return (
     <Link
@@ -23,18 +23,24 @@ export function AppCard({ app, href }: AppCardProps) {
               {app.name}
             </h3>
             <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
-              {app.category} · {app.platform}
+              {app.category || "Umum"} · {app.platform}
             </p>
           </div>
         </div>
 
-        <span
-          aria-label={`Rata-rata rating ${app.averageRating.toFixed(1)} dari 5`}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-warning-soft px-2 py-1 text-[12px] font-semibold text-warning"
-        >
-          <span aria-hidden="true">★</span>
-          <span>{app.averageRating.toFixed(1)}</span>
-        </span>
+        {app.averageRating > 0 ? (
+          <span
+            aria-label={`Rata-rata rating ${app.averageRating.toFixed(1)} dari 5`}
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-warning-soft px-2 py-1 text-[12px] font-semibold text-warning"
+          >
+            <span aria-hidden="true">★</span>
+            <span>{app.averageRating.toFixed(1)}</span>
+          </span>
+        ) : (
+          <span className="inline-flex shrink-0 items-center rounded-lg border border-border bg-canvas px-2 py-1 text-[11px] font-medium text-text-secondary">
+            Google Play
+          </span>
+        )}
       </div>
 
       <div className="flex items-center justify-between text-[13px] font-medium text-text-primary">
@@ -44,7 +50,7 @@ export function AppCard({ app, href }: AppCardProps) {
         </span>
       </div>
 
-      <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
+      <p className="truncate text-[12px] font-normal leading-[1.45] text-text-secondary">
         {app.sentimentSummary}
       </p>
     </Link>

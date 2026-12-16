@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { buttonClasses } from "@/shared/components/ui/Button";
-import { getCatalogStats } from "@/shared/lib/apps-catalog";
+import { LandingStatsSection } from "../components/LandingStatsSection";
 
 export function LandingView() {
-  const stats = getCatalogStats();
-  const formattedAvgReviews = stats.averageReviews.toLocaleString("id-ID");
-  const formattedTotalReviews = stats.totalReviews.toLocaleString("id-ID");
-
   return (
     <div className="flex flex-1 flex-col">
       {/* Section 1: Welcome & Primary CTA */}
@@ -49,55 +45,7 @@ export function LandingView() {
       </section>
 
       {/* Section 2: Statistik Ringan */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-12 md:px-8">
-        <div className="mb-6 flex flex-col gap-1">
-          <h2 className="text-[20px] font-bold text-text-primary">
-            Ringkasan Data Tersedia
-          </h2>
-          <p className="text-[14px] text-text-secondary">
-            Statistik agregat dari seluruh aplikasi yang telah dianalisis (
-            {formattedTotalReviews} total review).
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-          <div className="flex flex-col gap-2 rounded-[12px] border border-border border-t-[3px] border-t-brand bg-surface p-6 shadow-[var(--shadow-card)]">
-            <span className="text-[13px] font-medium text-text-secondary">
-              Jumlah Aplikasi
-            </span>
-            <span className="text-[36px] font-bold leading-tight text-brand">
-              {stats.totalApps}
-            </span>
-            <span className="text-[12px] text-text-secondary">
-              Aplikasi aktif terindeks
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-2 rounded-[12px] border border-border border-t-[3px] border-t-success bg-surface p-6 shadow-[var(--shadow-card)]">
-            <span className="text-[13px] font-medium text-text-secondary">
-              Jumlah Kategori
-            </span>
-            <span className="text-[36px] font-bold leading-tight text-success">
-              {stats.totalCategories}
-            </span>
-            <span className="text-[12px] text-text-secondary">
-              Keuangan, Pendidikan, Belanja
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-2 rounded-[12px] border border-border border-t-[3px] border-t-warning bg-surface p-6 shadow-[var(--shadow-card)]">
-            <span className="text-[13px] font-medium text-text-secondary">
-              Rata-rata Jumlah Review
-            </span>
-            <span className="text-[36px] font-bold leading-tight text-text-primary">
-              {formattedAvgReviews}
-            </span>
-            <span className="text-[12px] text-text-secondary">
-              Review per aplikasi
-            </span>
-          </div>
-        </div>
-      </section>
+      <LandingStatsSection />
 
       {/* Section 3: Latar Belakang & Sekilas tentang KERIS */}
       <section

@@ -8,9 +8,9 @@ type AnalisisPageProps = {
 
 async function AnalisisContent({ searchParams }: AnalisisPageProps) {
   const { app } = await searchParams;
-  const appSlug = Array.isArray(app) ? app[0] : app;
+  const appId = Array.isArray(app) ? app[0] : app;
 
-  return <AppAnalyticsView appSlug={appSlug} />;
+  return <AppAnalyticsView appId={appId} />;
 }
 
 export default function AnalisisPage({ searchParams }: AnalisisPageProps) {

@@ -5,8 +5,10 @@ export const APP_CATEGORIES: AppCategory[] = ["Semua", ...APP_CATEGORY_LIST];
 
 export const APP_DIRECTORY_ITEMS: AppDirectoryItem[] = APP_CATALOG.map(
   (item) => ({
+    id: item.slug,
     slug: item.slug,
     name: item.name,
+    playStoreId: `com.keris.${item.slug}`,
     category: item.category,
     platform: item.platform,
     reviewCount: item.reviewCount,
