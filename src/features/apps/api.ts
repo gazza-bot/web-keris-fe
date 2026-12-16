@@ -45,9 +45,8 @@ export async function updateApp({
 }
 
 export async function fetchCategories(): Promise<BackendCategory[]> {
-  const res = await apiClient.get<DataEnvelope<BackendCategory[]>>(
-    "/api/v1/categories",
-  );
+  const res =
+    await apiClient.get<DataEnvelope<BackendCategory[]>>("/api/v1/categories");
   return Array.isArray(res.data) ? res.data : [];
 }
 

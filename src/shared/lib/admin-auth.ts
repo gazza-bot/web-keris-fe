@@ -80,7 +80,9 @@ export async function restoreAdminSession(): Promise<AdminSession | null> {
   if (existing) return existing;
 
   const restored: AdminSession = {
-    email: claims?.sub ? `admin#${claims.sub.slice(-6)}` : "admin@keris.ub.ac.id",
+    email: claims?.sub
+      ? `admin#${claims.sub.slice(-6)}`
+      : "admin@keris.ub.ac.id",
     name: "Admin Data",
     loggedInAt: new Date().toISOString(),
   };

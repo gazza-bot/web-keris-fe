@@ -269,9 +269,7 @@ export function AdminImportsView() {
                   <div className="flex shrink-0 items-center justify-end gap-2">
                     <Button
                       variant="outline"
-                      onClick={() =>
-                        setExpandedId(isExpanded ? null : item.id)
-                      }
+                      onClick={() => setExpandedId(isExpanded ? null : item.id)}
                     >
                       {isExpanded ? "Tutup detail" : "Detail"}
                     </Button>

@@ -7,7 +7,10 @@ import { mapContextLabel, mapSentimentLabel } from "@/features/reviews/api";
 import { useReviewsQuery } from "@/features/reviews/hooks";
 import type { BackendReview, ReviewsSortBy } from "@/features/reviews/types";
 import { AppLogo } from "@/shared/components/AppLogo";
-import { TopicProgressList, type TopicItem } from "@/shared/components/TopicProgressList";
+import {
+  TopicProgressList,
+  type TopicItem,
+} from "@/shared/components/TopicProgressList";
 import { Button } from "@/shared/components/ui/Button";
 import { SentimentTrendChart } from "../components/SentimentTrendChart";
 import type {

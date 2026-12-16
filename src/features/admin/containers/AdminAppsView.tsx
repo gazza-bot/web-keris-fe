@@ -67,7 +67,9 @@ export function AdminAppsView() {
     const trimmedName = appName.trim();
     const trimmedStoreId = playStoreId.trim();
     if (!trimmedName || !trimmedStoreId || !effectiveCategoryId) {
-      setAppFormError("Nama aplikasi, Play Store ID, dan kategori wajib diisi.");
+      setAppFormError(
+        "Nama aplikasi, Play Store ID, dan kategori wajib diisi.",
+      );
       return;
     }
     setAppFormError(null);
@@ -261,7 +263,9 @@ export function AdminAppsView() {
               ))}
             </select>
             <Button type="submit" disabled={updateAppMutation.isPending}>
-              {updateAppMutation.isPending ? "Menyimpan..." : "Simpan Perubahan"}
+              {updateAppMutation.isPending
+                ? "Menyimpan..."
+                : "Simpan Perubahan"}
             </Button>
           </div>
           {updateAppMutation.error ? (

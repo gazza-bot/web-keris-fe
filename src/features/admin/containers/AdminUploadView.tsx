@@ -279,8 +279,7 @@ export function AdminUploadView() {
 
           <p className="text-[12px] font-normal leading-[1.45] text-text-secondary">
             Backend akan memvalidasi header CSV, menyimpan file mentah, lalu
-            menjalankan pipeline pembersihan dan klasifikasi AI secara
-            asinkron.
+            menjalankan pipeline pembersihan dan klasifikasi AI secara asinkron.
           </p>
         </aside>
       </form>

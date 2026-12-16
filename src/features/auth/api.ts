@@ -5,10 +5,7 @@ import {
   refreshAccessToken,
   setAccessToken,
 } from "@/shared/services/api-client";
-import {
-  clearAdminSession,
-  writeAdminSession,
-} from "@/shared/lib/admin-auth";
+import { clearAdminSession, writeAdminSession } from "@/shared/lib/admin-auth";
 import type { LoginPayload, RegisterPayload } from "./types";
 
 export async function loginAdmin(payload: LoginPayload): Promise<string> {

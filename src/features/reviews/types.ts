@@ -1,9 +1,5 @@
 export type ReviewSentiment =
-  | "Semua"
-  | "Positif"
-  | "Negatif"
-  | "Netral"
-  | "Campuran";
+  "Semua" | "Positif" | "Negatif" | "Netral" | "Campuran";
 export type IssueClassification =
   | "Semua"
   | "Functional"

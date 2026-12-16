@@ -1,9 +1,5 @@
 export type ImportStatus =
-  | "pending"
-  | "processing"
-  | "labeling"
-  | "completed"
-  | "failed";
+  "pending" | "processing" | "labeling" | "completed" | "failed";
 
 export type BackendImportCounts = {
   total_rows: number;
